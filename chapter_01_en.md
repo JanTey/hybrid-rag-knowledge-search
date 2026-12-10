@@ -19,7 +19,7 @@ Combining local inference, semantic caching, and policy-controlled cloud fallbac
 
 To illustrate the architectural scope and security boundaries of the proposed solution, Figure 1.1 shows the interaction between the internal corporate perimeter and the external cloud fallback contour.
 
-```
+```mermaid
 flowchart LR
     U["Employees (~300 users)"] --> GW["Hybrid Router & Semantic Cache<br/>(Redis / Qdrant)"]
 
