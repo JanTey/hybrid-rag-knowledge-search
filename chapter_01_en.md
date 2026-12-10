@@ -1,6 +1,6 @@
 # 1\. Introduction and Problem Statement
 
-Language: **English** \| [Russian](http://chapter_01_ru.md)
+Language: **English** \| [Russian](chapter_01_ru.md)
 
 ## 1.1. Relevance and Practical Significance
 
