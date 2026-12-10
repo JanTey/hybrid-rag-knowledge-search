@@ -20,19 +20,19 @@ Combining local inference, semantic caching, and policy-controlled cloud fallbac
 To illustrate the architectural scope and security boundaries of the proposed solution, Figure 1.1 shows the interaction between the internal corporate perimeter and the external cloud fallback contour.
 
 ```mermaid
-flowchart LR
-    U["Employees (~300 users)"] --> GW["Hybrid Router & Semantic Cache<br/>(Redis / Qdrant)"]
+flowchart TB
+    U["Users<br/>~300 staff"] --> GW["Router & Cache<br/>Redis / Qdrant"]
+    GW -->|"Cache hit"| U
 
-    subgraph CORP["Corporate Security Perimeter (Local Contour)"]
-        GW -->|"Cache Hit"| U
-        GW -->|"Confidential / Routine<br/>(<= ~4K tokens, normal load)"| LOCAL["Local RAG Node<br/>MacBook Pro M3 Pro (18 GB)<br/>qwen3.5:9b (/set nothink)"]
-        KB[("Internal Knowledge Base<br/>Policies, Guides, Specs")] <--> LOCAL
-        LOCAL --> U
+    subgraph CORP["Corporate Contour"]
+        GW -->|"Routine / private<br/>up to ~4K tok"| LOCAL["Local Node<br/>M3 Pro (18 GB)<br/>qwen3.5:9b<br/>nothink"]
+        KB[("Knowledge Base<br/>Policies")] <--> LOCAL
     end
 
-    GW -->|"Critical / Peak Burst /<br/>Large Context (Allowed Docs)"| DLP["DLP & PII Masking Gate<br/>(Entity Redaction)"]
-    DLP -->|"Sanitized Payload"| CLOUD["Cloud Fallback API<br/>(gpt-4o-mini / gpt-4o)"]
-    CLOUD --> U
+    LOCAL -->|"Answer"| U
+    GW -->|"Peak / critical<br/>allowed docs"| DLP["DLP Gate<br/>Redaction"]
+    DLP -->|"Masked"| CLOUD["Cloud API<br/>gpt-4o-mini<br/>gpt-4o"]
+    CLOUD -->|"Answer"| U
 ```
 
 *Figure 1.1. Conceptual interaction between the corporate perimeter, hybrid routing layer, PII masking gate, and cloud fallback contour.*
