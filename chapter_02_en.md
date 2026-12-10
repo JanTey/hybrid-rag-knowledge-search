@@ -1,4 +1,4 @@
-[RU Version](chapter_02_ru.md)
+Language: **English** \| [Russian](chapter_02_ru.md)
 
 # 2. System Architecture Design and Economic Rationale
 
