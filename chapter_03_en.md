@@ -1,4 +1,4 @@
-[RU Version](chapter_03_ru.md)
+Language: **English** \| [Russian](chapter_03_ru.md)
 
 # 3. Experimental Evaluation of the Local RAG Node
 
