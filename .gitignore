@@ -1,0 +1,32 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment variables & secrets (API keys for OpenAI / cloud fallback)
+.env
+.env.*
+!.env.example
+
+# Local vector database & index artifacts
+qdrant_storage/
+*.sqlite3
+*.db
+
+# macOS & IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Logs & temporary outputs
+*.log
+tmp/
