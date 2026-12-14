@@ -1,3 +1,5 @@
+Language: **English** \| [Russian](conclusion_ru.md)
+
 # Conclusion
 
 Within this diploma project, a local enterprise assistant based on Retrieval-Augmented Generation (RAG) was designed, implemented, and evaluated to support secure work with internal regulations and organizational policies without sending sensitive data to external cloud services.

@@ -1,0 +1,47 @@
+Language: **English** \| [Russian](chapter_05_ru.md)
+
+# Chapter 5. Quality Evaluation, Comparative Analysis, and Operations (LLMOps)
+
+## 5.1. Evaluation Methodology and Benchmark Results Analysis
+
+A unified protocol was established to evaluate retrieval and agentic generation over the implemented pipeline (`ingestion/chunker.py`, `retrieval/hybrid_search.py`, `security/dlp.py`, `agent/graph.py`, and `eval/run_eval.py`). The baseline benchmark of 11 evaluation cases (`EVAL_CASES`) covers direct policy lookups, paraphrases without exact lexical matches, multi-clause and cross-policy queries, unanswerable questions outside the policy corpus, malformed short inputs, and role checks across `employee` and `security`. At the response-contract layer, evaluation tracks `RagAnswer` schema validation, controlled abstention accuracy (`abstain_accuracy`), source attribution recall (`mean_citation_recall`), and average end-to-end latency (`mean_latency_ms`).
+
+To scale evaluation beyond the initial 11 cases, an expansion methodology was designed around additional edge scenarios—complex paraphrases, multi-clause questions, ambiguous queries, false premises, unanswerable prompts, and role/DLP boundary checks. As a target analytical layer atop baseline retrieval and citation metrics, the methodology incorporates **RAGAS** (*Context Precision*, *Context Recall*, *Faithfulness*, and *Answer Relevance*) alongside contract-reliability checks (`RagAnswer` validity, `citations` completeness, and controlled abstention). In the current `eval/eval_report.json` artifact, metrics are reported from the 11-case benchmark run, while RAGAS evaluation on an expanded dataset defines the planned evaluation roadmap.
+
+Comparing retrieval modes at `top_k = 3` across the 11 cases shows that `hybrid_rrf` (`Hit@3 = 1.0000`, `Recall@3 = 0.9286`, `MRR@3 = 0.9286`) outperforms single-channel retrieval: `vector_only` achieves `Hit@3 = 1.0000` and `MRR@3 = 1.0000` but lower `Recall@3` (`0.8571`), whereas `bm25_only` records `0.8571` across all three metrics due to sensitivity to paraphrasing. At the agent layer, abstention accuracy reached `abstain_accuracy = 1.0000` (all 4 expected abstentions triggered accurately with zero false abstentions and zero ungrounded answers), while mean citation recall reached `mean_citation_recall = 0.7143` at a mean latency of `4134.8` ms per query. The gap between perfect abstention accuracy (`1.0000`) and partial citation recall (`0.7143`) indicates that on multi-clause cases the model does not always cite every relevant clause, highlighting a clear target for prompt refinement and citation verification.
+
+## 5.2. Comparative Analysis of Local and Cloud Execution Paths
+
+Running an enterprise RAG assistant in production requires comparing local inference against external cloud models across context grounding, answer completeness, latency, cost, and information security. In the implemented architecture, local generation uses `corp-rag-assistant` (built on `qwen3.5:9b`, `temperature = 0.1`, `num_ctx = 4096`) paired with `bge-m3` embeddings via `Ollama`, keeping policies and employee queries inside the local perimeter without external data transfer.
+
+For comparison against cloud models (such as `gpt-4o-mini` and `gpt-4o`), a comparative evaluation design was defined across four query classes: direct factual lookup, ambiguous queries, multi-clause synthesis, and missing-information scenarios. The comparison covers groundedness, answer relevance, hallucination-free abstention rate, latency (time to first token and total response time), and per-query cost accounting for caching and routing policies.
+
+A key architectural constraint in this comparison is enforcement of confidentiality and data-loss prevention (`DlpFilter` and the `strict_local_only` access tier). Even when cloud fallback is enabled (`allow_cloud_fallback = True`), chunks marked `strict_local_only` and detected sensitive entities are blocked from external export. Consequently, choosing between local and cloud models depends not only on latency or token cost, but also on strict local-only policy enforcement for restricted documents.
+
+## 5.3. Tracing, Observability, and User Feedback Collection
+
+Moving from experimental validation to dependable operation requires end-to-end observability across every stage of request processing: input validation and role filtering (`RBAC`), hybrid retrieval (`Qdrant` + `BM25` + `RRF`), DLP inspection, generation via `Ollama`, and citation verification. Within the planned observability architecture, three mechanisms work together: step-level graph tracing, host resource monitoring, and user feedback collection.
+
+Step-level graph tracing records stage durations, `RagAnswer` schema validation outcomes (including validation errors and retries), DLP policy triggers, and execution paths (`local`, `abstain_guard`, or blocked cloud fallback). At the host level, tracking memory usage (`RAM`), swap activity (`swap`), and request queue depth is particularly relevant because local LLM and embedding execution is sensitive to memory pressure and concurrent load.
+
+A user feedback loop—capturing helpfulness ratings, incorrect or incomplete clause citations, and false abstentions—closes the quality improvement cycle. Logged user feedback and error reviews feed new test cases into `eval/run_eval.py`, expose brittle query phrasing, and guide targeted improvements to chunking, ranking, and model instructions.
+
+## 5.4. Index Update Procedures and Operational Practices (LLMOps)
+
+Supporting an organization of roughly 300 employees requires structured LLMOps procedures that preserve policy freshness and avoid service downtime when documents change. When policies in `data/policies/` are added, updated, or retired, refreshing the vector (`Qdrant`) and lexical (`BM25`) indices should rely on document metadata (`doc_id`, `updated_at`, `access_level`) and clause identifiers (`clause_id`) to re-index affected chunks incrementally rather than rebuilding the entire index on minor edits.
+
+When user headcount scales down from roughly 300 employees to 50 and then to 10 users, the economics and architectural trade-offs of the local setup shift in concrete ways:
+
+* **TCO and hardware allocation:** at ~300 users, fixed costs for a dedicated local inference host sized for `bge-m3` and `corp-rag-assistant` (`qwen3.5:9b`, `num_ctx = 4096`) and its maintenance are amortized over a broader user base, whereas at 10–50 users a dedicated server or workstation can be harder to justify on total cost of ownership (`TCO`) alone compared to cloud inference for non-restricted queries or running on existing hardware without dedicated server procurement.
+* **Concurrency, queuing, and latency:** with 10–50 users, simultaneous peak bursts against `Ollama` and queue buildup are much less frequent, shifting operational focus away from queue throughput toward single-request latency (`mean_latency_ms = 4134.8` ms in the 11-case local benchmark) and model memory residency during sporadic usage.
+* **LLMOps overhead and security constraints:** for a small team of 10–50 people, heavy telemetry pipelines or manual index maintenance create disproportionate overhead, making lightweight automated index refreshes essential—while local execution with `RBAC`, `DlpFilter`, and `strict_local_only` export blocking remains decisive whenever even a small organization handles restricted policies, secrets, or strict compliance rules.
+
+Index updates must also keep access-control metadata and cached artifacts consistent: changes to a document's confidentiality level (such as moving to `strict_local_only`) or role permissions must take effect immediately in pre-retrieval filtering and `DlpFilter` rules. Where search or answer caching is used, updating a source policy or model version requires invalidating affected cache entries so stale responses are not served.
+
+Operational stability relies on routine environment and failure-mode checks: verifying the Python virtual environment (`.venv`), confirming `Ollama` availability and required models (`bge-m3`, `corp-rag-assistant` / `qwen3.5:9b`), monitoring generation timeouts and schema validation errors, and running `eval/run_eval.py` periodically to detect quality drift.
+
+## 5.5. Summary Conclusions on Quality and System Operations
+
+The implementation and experimental evaluation demonstrate that combining clause-aware chunking, hybrid retrieval (`Qdrant` + `BM25` + `RRF`) with pre-retrieval role filtering (`RBAC`), data-loss prevention (`DlpFilter`), and a state-graph agent with controlled abstention (`abstain`) supports controlled, policy-aware enterprise question answering. Across the 11-case benchmark, `hybrid_rrf` achieved the highest recall (`Recall@3 = 0.9286` with `Hit@3 = 1.0000` and `MRR@3 = 0.9286`), while the agent achieved `abstain_accuracy = 1.0000` with a mean latency of `4134.8` ms and `mean_citation_recall = 0.7143`.
+
+At the same time, the results point to clear next steps: improving citation completeness on multi-clause queries, reducing generation latency, and expanding the benchmark suite with RAGAS metrics and comparative cloud evaluations. Together, the evaluation methodology, observability design, and LLMOps procedures establish a solid foundation for further system evolution and the final conclusions of the thesis.

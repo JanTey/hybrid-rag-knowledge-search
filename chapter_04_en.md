@@ -1,4 +1,4 @@
-Language: **English** \| [Russian](chapter_03_ru.md)
+Language: **English** \| [Russian](chapter_04_ru.md)
 
 # Chapter 4. Software Implementation of the Hybrid RAG System for Enterprise Knowledge Search
 
