@@ -1,3 +1,5 @@
+Language: **English** \| [Russian](chapter_03_ru.md)
+
 # Chapter 4. Software Implementation of the Hybrid RAG System for Enterprise Knowledge Search
 
 ## 4.1. System Architecture and Technology Stack
