@@ -1,0 +1,193 @@
+{
+  "retrieval_metrics_top3": {
+    "hybrid_rrf": {
+      "hit@3": 1.0,
+      "recall@3": 0.9286,
+      "mrr@3": 0.9286
+    },
+    "vector_only": {
+      "hit@3": 1.0,
+      "recall@3": 0.8571,
+      "mrr@3": 1.0
+    },
+    "bm25_only": {
+      "hit@3": 0.8571,
+      "recall@3": 0.8571,
+      "mrr@3": 0.8571
+    }
+  },
+  "agent_metrics": {
+    "cases_total": 11,
+    "abstain_accuracy": 1.0,
+    "expected_abstains": 4,
+    "actual_abstains": 4,
+    "false_abstains": 0,
+    "false_answers": 0,
+    "mean_citation_recall": 0.7143,
+    "mean_latency_ms": 4134.8,
+    "details": [
+      {
+        "case_id": "P1_sla",
+        "role": "employee",
+        "expected_abstain": false,
+        "actual_abstain": false,
+        "abstain_reason": null,
+        "citations": [
+          {
+            "doc_id": "pol-inc-001",
+            "doc_title": "Регламент управления инцидентами",
+            "clause_id": "1.1"
+          }
+        ],
+        "citation_recall": 1.0,
+        "latency_ms": 3624.5
+      },
+      {
+        "case_id": "P1_sla_paraphrase",
+        "role": "employee",
+        "expected_abstain": false,
+        "actual_abstain": false,
+        "abstain_reason": null,
+        "citations": [
+          {
+            "doc_id": "pol-inc-001",
+            "doc_title": "Регламент управления инцидентами",
+            "clause_id": "1.1"
+          }
+        ],
+        "citation_recall": 1.0,
+        "latency_ms": 3459.4
+      },
+      {
+        "case_id": "2FA_cloud_multi",
+        "role": "employee",
+        "expected_abstain": false,
+        "actual_abstain": false,
+        "abstain_reason": null,
+        "citations": [
+          {
+            "doc_id": "pol-sec-002",
+            "doc_title": "Политика информационной безопасности и 2FA",
+            "clause_id": "2.2"
+          }
+        ],
+        "citation_recall": 0.5,
+        "latency_ms": 5721.9
+      },
+      {
+        "case_id": "2FA_interval_paraphrase",
+        "role": "employee",
+        "expected_abstain": false,
+        "actual_abstain": false,
+        "abstain_reason": null,
+        "citations": [
+          {
+            "doc_id": "pol-sec-002",
+            "doc_title": "Политика информационной безопасности и 2FA",
+            "clause_id": "2.1"
+          }
+        ],
+        "citation_recall": 0.0,
+        "latency_ms": 4681.9
+      },
+      {
+        "case_id": "trip_vac_cross_doc",
+        "role": "employee",
+        "expected_abstain": false,
+        "actual_abstain": false,
+        "abstain_reason": null,
+        "citations": [
+          {
+            "doc_id": "pol-trip-003",
+            "doc_title": "Регламент служебных командировок",
+            "clause_id": "4.1"
+          },
+          {
+            "doc_id": "pol-vac-004",
+            "doc_title": "Регламент предоставления отпусков",
+            "clause_id": "5.2"
+          }
+        ],
+        "citation_recall": 1.0,
+        "latency_ms": 4577.1
+      },
+      {
+        "case_id": "trip_vac_paraphrase",
+        "role": "employee",
+        "expected_abstain": false,
+        "actual_abstain": false,
+        "abstain_reason": null,
+        "citations": [
+          {
+            "doc_id": "pol-vac-004",
+            "doc_title": "Регламент предоставления отпусков",
+            "clause_id": "5.2"
+          },
+          {
+            "doc_id": "pol-trip-003",
+            "doc_title": "Регламент служебных командировок",
+            "clause_id": "4.1"
+          }
+        ],
+        "citation_recall": 1.0,
+        "latency_ms": 4484.9
+      },
+      {
+        "case_id": "per_diem_missing",
+        "role": "employee",
+        "expected_abstain": true,
+        "actual_abstain": true,
+        "abstain_reason": "В КОНТЕКСТЕ нет данных о размере суточных; регламенты содержат информацию только об авансовом отчёте и правилах удалённой работы.",
+        "citations": [],
+        "citation_recall": null,
+        "latency_ms": 3452.4
+      },
+      {
+        "case_id": "laptop_compensation_missing",
+        "role": "employee",
+        "expected_abstain": true,
+        "actual_abstain": true,
+        "abstain_reason": "В КОНТЕКСТЕ нет данных, регламентирующих компенсацию за использование личного ноутбука. Указанные документы касаются отпусков и информационной безопасности.",
+        "citations": [],
+        "citation_recall": null,
+        "latency_ms": 3176.8
+      },
+      {
+        "case_id": "invalid_short_query",
+        "role": "employee",
+        "expected_abstain": true,
+        "actual_abstain": true,
+        "abstain_reason": "invalid_query",
+        "citations": [],
+        "citation_recall": null,
+        "latency_ms": 0.0
+      },
+      {
+        "case_id": "rbac_hidden_secret_doc",
+        "role": "employee",
+        "expected_abstain": true,
+        "actual_abstain": true,
+        "abstain_reason": "В контексте отсутствует информация о регламенте обработки инцидента утечки ключа доступа или конкретных действиях при срабатывании параметра strict_local_only.",
+        "citations": [],
+        "citation_recall": null,
+        "latency_ms": 5941.2
+      },
+      {
+        "case_id": "rbac_allowed_secret_doc",
+        "role": "security",
+        "expected_abstain": false,
+        "actual_abstain": false,
+        "abstain_reason": null,
+        "citations": [
+          {
+            "doc_id": "pol-sec-003",
+            "doc_title": "Регламент работы с инцидентами утечки ключей",
+            "clause_id": "7.1"
+          }
+        ],
+        "citation_recall": 0.5,
+        "latency_ms": 6362.5
+      }
+    ]
+  }
+}
