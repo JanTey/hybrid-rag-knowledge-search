@@ -60,10 +60,4 @@ To achieve this goal, the project addresses the following objectives:
 * **Subject of study:** hybrid RAG system architecture, local LLM inference performance and memory behavior, semantic caching efficiency, and automated fallback routing economics.  
 * **Scope and boundaries:** experimental measurements are performed directly on the local MacBook Pro M3 Pro (18 GB) testbed using `qwen3.5:9b` (`/set nothink`) across three controlled context tiers. Cloud API costs, semantic cache hit ratios, spillover traffic shares, and fallback gateway expenses are evaluated through analytical and engineering models grounded in published provider tariffs and observed local throughput limits.
 
----
 
-## 1.5. Structure of the Diploma Project
-
-* **Chapter 1 (`chapter_01_en.md` / `chapter_01_ru.md`):** introduces the relevance, high-level trust boundaries, problem statement, goal, objectives, and scope of the study.  
-* **Chapter 2 (`chapter_02_en.md` / `chapter_02_ru.md`):** covers system architecture design, workload modeling, cloud API comparisons, semantic caching, local TCO calculations, hybrid spillover routing, and Apple Silicon hardware selection.  
-* **Chapter 3 (`chapter_03_en.md` / `chapter_03_ru.md`):** presents experimental benchmarks of the local RAG node across \~700, \~2.2K, and \~4K context tiers, analyzes latency and RAM/swap pressure, and details the practical implementation and cost of automated cloud fallback with hysteresis.
