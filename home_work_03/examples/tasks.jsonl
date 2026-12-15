@@ -1,0 +1,8 @@
+{"id":"t01","text":"Заказ A-1042: оплата списалась дважды.","expected":{"category":"payment","order_id":"A-1042"}}
+{"id":"t02","text":"Заказ B-2001 не доставили в обещанный день.","expected":{"category":"delivery","order_id":"B-2001"}}
+{"id":"t03","text":"Как изменить язык интерфейса? Номера заказа нет.","expected":{"category":"other","order_id":null}}
+{"id":"t04","text":"Карта отклонена при оплате. Заказ ещё не создан.","expected":{"category":"payment","order_id":null}}
+{"id":"t05","text":"Курьер с заказом C-0037 не приехал.","expected":{"category":"delivery","order_id":"C-0037"}}
+{"id":"t06","text":"Оплата прошла. По заказу D-9000 хочу изменить имя в профиле.","expected":{"category":"other","order_id":"D-9000"}}
+{"id":"t07","text":"С картой всё в порядке, но курьер не выходит на связь. Номера заказа не знаю.","expected":{"category":"delivery","order_id":null}}
+{"id":"t08","text":"Заказ E-5555 уже доставили, но деньги списали повторно.","expected":{"category":"payment","order_id":"E-5555"}}
