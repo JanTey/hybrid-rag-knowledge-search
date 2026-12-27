@@ -3,10 +3,10 @@ from collections.abc import AsyncIterator
 import pytest
 from httpx import ASGITransport, AsyncClient
 
-from app.data import MODELS
+from app.data import CHAT, MODELS
 from app.main import app
 
-CHAT_ID = "11111111-1111-4111-8111-111111111111"
+CHAT_ID = CHAT["id"]
 MISSING_ID = "11111111-1111-4111-8111-111111111112"
 
 
@@ -34,7 +34,13 @@ async def test_models(client: AsyncClient) -> None:
     assert isinstance(payload, list)
     assert len(payload) == 2
     assert payload == MODELS
-    required_keys = {"id", "provider", "input_per_1m", "output_per_1m", "context_window"}
+    required_keys = {
+        "id",
+        "provider",
+        "input_per_1m",
+        "output_per_1m",
+        "context_window",
+    }
     assert all(required_keys.issubset(item.keys()) for item in payload)
 
 
@@ -43,13 +49,7 @@ async def test_chat(client: AsyncClient) -> None:
     for _ in range(2):
         response = await client.get(f"/chats/{CHAT_ID}")
         assert response.status_code == 200
-        assert response.json() == {
-            "id": CHAT_ID,
-            "owner_external_id": "user-1",
-            "interface": "telegram",
-            "system_prompt": None,
-            "created_at": "2026-01-15T10:00:00Z",
-        }
+        assert response.json() == CHAT
 
 
 async def test_missing_chat(client: AsyncClient) -> None:

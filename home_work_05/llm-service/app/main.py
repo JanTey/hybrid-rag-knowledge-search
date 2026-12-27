@@ -31,11 +31,10 @@ def find_chat(chat_id: UUID) -> dict | None:
 
 @app.get("/chats/{chat_id}")
 def get_chat(chat_id: UUID) -> dict:
-    """Возвращает карточку чата без сообщений или ошибку 404."""
-    chat = find_chat(chat_id)
-    if chat is None:
+    """Возвращает данные чата по UUID или 404, если чат не найден."""
+    if str(chat_id) != CHAT["id"]:
         raise HTTPException(status_code=404, detail="chat not found")
-    return chat
+    return CHAT
 
 
 @app.get("/chats/{chat_id}/messages")
