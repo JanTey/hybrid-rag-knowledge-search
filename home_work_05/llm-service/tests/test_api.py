@@ -3,6 +3,7 @@ from collections.abc import AsyncIterator
 import pytest
 from httpx import ASGITransport, AsyncClient
 
+from app.data import MODELS
 from app.main import app
 
 CHAT_ID = "11111111-1111-4111-8111-111111111111"
@@ -23,6 +24,17 @@ async def test_health(client: AsyncClient) -> None:
     response = await client.get("/health")
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+async def test_models(client: AsyncClient) -> None:
+    """Список моделей возвращает массив из двух объектов с id и name."""
+    response = await client.get("/models")
+    assert response.status_code == 200
+    payload = response.json()
+    assert isinstance(payload, list)
+    assert len(payload) == 2
+    assert payload == MODELS
+    assert all(item.get("id") and item.get("name") for item in payload)
 
 
 async def test_chat(client: AsyncClient) -> None:

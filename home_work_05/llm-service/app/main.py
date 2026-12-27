@@ -2,9 +2,9 @@
 
 from uuid import UUID
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query  # type: ignore[import-not-found]
 
-from app.data import CHAT, MESSAGES
+from app.data import CHAT, MESSAGES, MODELS
 
 app = FastAPI(title="Сервис чатов")
 
@@ -13,6 +13,12 @@ app = FastAPI(title="Сервис чатов")
 def health() -> dict[str, str]:
     """Проверяет, что приложение отвечает на запросы."""
     return {"status": "ok"}
+
+
+@app.get("/models")
+def list_models() -> list[dict[str, str]]:
+    """Возвращает список доступных моделей для выбора."""
+    return MODELS
 
 
 def find_chat(chat_id: UUID) -> dict | None:
