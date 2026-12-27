@@ -27,14 +27,15 @@ async def test_health(client: AsyncClient) -> None:
 
 
 async def test_models(client: AsyncClient) -> None:
-    """Список моделей возвращает массив из двух объектов с id и name."""
+    """Каталог моделей возвращает список из двух объектов с нужными полями."""
     response = await client.get("/models")
     assert response.status_code == 200
     payload = response.json()
     assert isinstance(payload, list)
     assert len(payload) == 2
     assert payload == MODELS
-    assert all(item.get("id") and item.get("name") for item in payload)
+    required_keys = {"id", "provider", "input_per_1m", "output_per_1m", "context_window"}
+    assert all(required_keys.issubset(item.keys()) for item in payload)
 
 
 async def test_chat(client: AsyncClient) -> None:

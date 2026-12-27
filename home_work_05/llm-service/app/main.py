@@ -16,8 +16,8 @@ def health() -> dict[str, str]:
 
 
 @app.get("/models")
-def list_models() -> list[dict[str, str]]:
-    """Возвращает список доступных моделей для выбора."""
+def list_models() -> list[dict]:
+    """Возвращает каталог доступных моделей."""
     return MODELS
 
 

@@ -1,15 +1,19 @@
-"""Один учебный чат, его сообщения и список моделей в памяти."""
+"""Один учебный чат, его сообщения и каталог моделей в памяти."""
 
 MODELS = [
     {
-        "id": "gpt-4o-mini",
-        "name": "Быстрая модель",
+        "id": "gpt-6-luna",
         "provider": "openai",
+        "input_per_1m": 0.10,
+        "output_per_1m": 0.50,
+        "context_window": 1050000,
     },
     {
-        "id": "claude-sonnet-4-5",
-        "name": "Базовая модель",
-        "provider": "anthropic",
+        "id": "gpt-6.2-sol",
+        "provider": "openai",
+        "input_per_1m": 2.00,
+        "output_per_1m": 10.00,
+        "context_window": 1050000,
     },
 ]
 
