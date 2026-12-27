@@ -145,15 +145,15 @@
 
 ### Подробности по скриншотам
 * **`GET /health`** — статус `200`, тело `{"status": "ok"}`, заголовки `content-type: application/json`, `server: uvicorn`.
-  ![GET /health](./assets/image_97625b.png)
+  ![GET /health](./scr/scr06.png)
 * **`GET /models`** — статус `200`, массив из двух моделей (`gpt-6-luna` и `gpt-6.2-sol`, обе `provider: "openai"`, `context_window: 1050000`), заголовки `content-type: application/json`, `server: uvicorn`.
-  ![GET /models](./assets/image_9753f2.png)
+  ![GET /models](./scr/scr03.png)
 * **Чат с известным UUID (`11111111-1111-4111-8111-111111111111`)** — статус `200`, карточка из пяти полей (`id`, `owner_external_id: "user-1"`, `interface: "telegram"`, `system_prompt: null`, `created_at: "2026-01-15T10:00:00Z"`).
-  ![GET /chats 200](./assets/image_9762b4.png)
+  ![GET /chats 200](./scr/scr01.png)
 * **Чат с другим UUID (`11111111-1111-4111-8111-111111111112`)** — статус `404`, тело `{"detail": "chat not found"}`, заголовки `content-type: application/json`, `server: uvicorn`.
-  ![GET /chats 404](./assets/image_9762da.png)
+  ![GET /chats 404](./scr/scr02.png)
 * **Некорректный идентификатор (`GET /chats/abc`)** — при проверке через `curl -i http://127.0.0.1:8000/chats/abc` получен `HTTP/1.1 422 Unprocessable Content` с `uuid_parsing` (`invalid length: found 3`, `input: "abc"`). В самой форме Swagger UI клиентская валидация `Value must be a Guid` блокирует отправку строки `abc` до запроса.
-  ![GET /chats/abc 422](./assets/image_975a99.png)
+  ![GET /chats/abc 422](./scr/scr04.png)
 
 ## 3. Финальные автопроверки
 После остановки `uvicorn` (`Ctrl+C`) выполнены проверки кода и тестов:
@@ -161,4 +161,4 @@
 * `uv run ruff check .` → `All checks passed!`
 * `uv run pytest -q` → `12 passed in 0.15s`
 
-![ruff и pytest](./assets/image_975316.png)
+![ruff и pytest](./scr/scr05.png)
